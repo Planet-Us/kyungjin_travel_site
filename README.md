@@ -1,0 +1,23 @@
+# 경진관광 React 홈페이지
+
+React, React Router, Vite로 만든 여행상품·예약 문의 홈페이지입니다.
+
+## 실행
+
+```powershell
+npm install
+npm run dev
+```
+
+개발 주소는 `http://127.0.0.1:5173`입니다. 배포용 검사는 `npm run build`입니다. 배포 서버는 모든 앱 경로를 `index.html`로 돌려주는 SPA fallback이 필요합니다.
+
+## DB 연결
+
+1. Supabase SQL Editor에서 `database.sql`을 실행합니다.
+2. `.env.example`을 참고해 `.env.local`을 만들고 프로젝트 URL 및 **publishable/anon key**를 설정합니다. `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`와 `NEXT_PUBLIC_SUPABASE_URL`/`NEXT_PUBLIC_SUPABASE_KEY` 형식을 모두 지원합니다. `service_role` 키를 브라우저 코드에 넣지 마세요.
+3. 실제 상품 정보와 가격을 검수한 후 `products.is_published`를 `true`로 변경합니다.
+4. `posts`, `shuttle_routes`를 등록·공개하고 Supabase 대시보드에서 예약·문의를 관리합니다.
+
+DB 설정 전에는 예시 상품을 보여주며 문의 전송은 막힙니다. DB 설정 후에는 공개된 상품만 표시됩니다. 상품 상세 경로는 `/trips/:slug`입니다. 현재 SQL의 상품·일정·가격은 예시입니다.
+
+운영 전에는 스팸 방지, 개인정보 처리방침과 보관기간, 담당자 알림, 실제 예약 확정 및 결제 절차를 추가해야 합니다. 이 화면의 신청은 예약 확정이 아닙니다.
