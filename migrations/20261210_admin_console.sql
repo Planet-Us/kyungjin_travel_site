@@ -21,7 +21,7 @@ $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
 
-grant select, insert on public.products to authenticated;
+grant select, insert, update on public.products to authenticated;
 grant select on public.inquiries, public.reservations to authenticated;
 grant select, insert, delete on public.posts to authenticated;
 
@@ -31,6 +31,10 @@ for select to authenticated using ((select public.is_admin()));
 drop policy if exists "admin products insert" on public.products;
 create policy "admin products insert" on public.products
 for insert to authenticated with check ((select public.is_admin()));
+drop policy if exists "admin products update" on public.products;
+create policy "admin products update" on public.products
+for update to authenticated using ((select public.is_admin()))
+with check ((select public.is_admin()));
 
 drop policy if exists "admin inquiries select" on public.inquiries;
 create policy "admin inquiries select" on public.inquiries

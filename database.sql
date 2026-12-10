@@ -97,11 +97,12 @@ language sql stable security definer set search_path = ''
 as $$ select exists (select 1 from public.admin_users where user_id = (select auth.uid())); $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
-grant select, insert on public.products to authenticated;
+grant select, insert, update on public.products to authenticated;
 grant select on public.inquiries, public.reservations to authenticated;
 grant select, insert, delete on public.posts to authenticated;
 create policy "admin products select" on public.products for select to authenticated using ((select public.is_admin()));
 create policy "admin products insert" on public.products for insert to authenticated with check ((select public.is_admin()));
+create policy "admin products update" on public.products for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 create policy "admin inquiries select" on public.inquiries for select to authenticated using ((select public.is_admin()));
 create policy "admin reservations select" on public.reservations for select to authenticated using ((select public.is_admin()));
 create policy "admin posts select" on public.posts for select to authenticated using ((select public.is_admin()));

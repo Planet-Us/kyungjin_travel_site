@@ -11,6 +11,7 @@ export async function getRoutes(){if(!db)return null;const {data,error}=await db
 export async function isAdmin(){if(!db)return false;const {data,error}=await db.rpc('is_admin');if(error)throw error;return data===true;}
 export async function adminProducts(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}
 export async function addProduct(product){const {error}=await db.from('products').insert(product);if(error)throw error;}
+export async function setProductPublished(id,isPublished){const {error}=await db.from('products').update({is_published:isPublished,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;}
 export async function adminInquiries(){const {data,error}=await db.from('inquiries').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}
 export async function adminReservations(){const {data,error}=await db.from('reservations').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}
 export async function adminPosts(){const {data,error}=await db.from('posts').select('id,category,title,body,author_name,created_at,is_published').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}
