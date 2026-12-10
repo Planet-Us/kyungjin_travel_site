@@ -25,3 +25,17 @@ DB 설정 전에는 예시 상품을 보여주며 문의 전송은 막힙니다.
 ## 여행 이야기 게시판 업데이트
 
 이미 `database.sql`을 실행한 프로젝트라면 전체 파일을 다시 실행하지 말고, Supabase SQL Editor에서 `migrations/20261210_community_board.sql`만 실행하세요. 이 변경은 작성자 표시 이름을 추가하고, 익명 방문자가 `여행수다`와 `여행후기` 글만 등록하도록 허용합니다. 공지사항은 관리자 측에서 등록하며 최신 3개가 게시판 상단에 표시됩니다. 글은 등록 즉시 공개되므로 운영 전 스팸 방지와 신고·삭제 절차를 준비하세요.
+
+## 운영자 화면 설정
+
+기존 DB에서는 Supabase SQL Editor에서 `migrations/20261210_admin_console.sql`을 실행합니다. `database.sql` 전체를 다시 실행하지 마세요.
+
+Supabase Dashboard의 **Authentication → Users**에서 운영자 이메일/비밀번호 사용자를 생성하고, SQL Editor에서 아래 SQL의 이메일을 실제 운영자 이메일로 바꿔 한 번 실행합니다.
+
+```sql
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'admin@example.com'
+on conflict (user_id) do nothing;
+```
+
+이후 `/admin`에서 로그인할 수 있습니다. 로그인한 사용자 중 `admin_users`에 등록된 계정만 상품 등록·전체 상품 조회, 빠른 문의와 예약 문의 조회, 공지 작성·게시글 삭제를 할 수 있습니다. 비공개 상품은 홈페이지에 표시되지 않습니다. 공개 상품은 `/trips/:slug`에서 확인할 수 있습니다. 운영자 이메일과 비밀번호는 저장소나 `.env.local`에 넣지 마세요.

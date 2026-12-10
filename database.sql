@@ -85,3 +85,26 @@ insert into products(slug,name,category,summary,price,duration,itinerary,include
 ('danang-hoian-4d','다낭·호이안 4일','해외여행','리조트·야경·올드타운',699000,'3박 4일','["다낭 도착","리조트 휴식","호이안 올드타운","귀국"]','현지 숙박, 일정표에 표시된 차량과 식사','항공권, 여권·비자 비용, 개인 경비, 여행자 보험',false),
 ('hokkaido-snow-4d','홋카이도 설경 4일','해외여행','온천·설경·미식',1099000,'3박 4일','["삿포로 도착","설경 명소","온천·미식","귀국"]','현지 숙박, 일정표에 표시된 차량과 식사','항공권, 개인 경비, 여행자 보험',false)
 on conflict (slug) do nothing;
+
+-- 운영자 인증/권한 (기존 DB에는 migrations/20261210_admin_console.sql 실행)
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.admin_users enable row level security;
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = ''
+as $$ select exists (select 1 from public.admin_users where user_id = (select auth.uid())); $$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated;
+grant select, insert on public.products to authenticated;
+grant select on public.inquiries, public.reservations to authenticated;
+grant select, insert, delete on public.posts to authenticated;
+create policy "admin products select" on public.products for select to authenticated using ((select public.is_admin()));
+create policy "admin products insert" on public.products for insert to authenticated with check ((select public.is_admin()));
+create policy "admin inquiries select" on public.inquiries for select to authenticated using ((select public.is_admin()));
+create policy "admin reservations select" on public.reservations for select to authenticated using ((select public.is_admin()));
+create policy "admin posts select" on public.posts for select to authenticated using ((select public.is_admin()));
+create policy "admin notices insert" on public.posts for insert to authenticated
+with check ((select public.is_admin()) and category = 'notice' and author_id = (select auth.uid()) and is_published = true);
+create policy "admin posts delete" on public.posts for delete to authenticated using ((select public.is_admin()));
