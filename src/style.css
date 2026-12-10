@@ -10,3 +10,4 @@
 .hero:after{inset:auto 0 0;height:35%;background:linear-gradient(180deg,transparent,rgba(4,25,55,.34))}
 .hero-inner{text-shadow:0 2px 12px rgba(0,16,38,.45)}
 @media(max-width:650px){.hero{background-position:62% center;background-image:linear-gradient(90deg,rgba(7,35,70,.82),rgba(7,35,70,.54)),url('/hero-coast.png')}}
+.brand img.brand-mark{display:block;width:46px;height:46px;flex:none;border-radius:14px;background:none;box-shadow:0 8px 20px rgba(35,76,152,.22)}
