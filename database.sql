@@ -53,6 +53,7 @@ create table if not exists posts (
   title text not null,
   body text not null,
   author_id uuid references auth.users(id),
+  author_name text,
   is_published boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -68,6 +69,13 @@ alter table posts enable row level security;
 create policy "public published products" on products for select to anon, authenticated using (is_published);
 create policy "public published routes" on shuttle_routes for select to anon, authenticated using (is_published);
 create policy "public published posts" on posts for select to anon, authenticated using (is_published);
+create policy "public community post intake" on posts for insert to anon, authenticated
+with check (
+  category in ('story','review') and author_id is null and is_published = true
+  and char_length(trim(author_name)) between 1 and 40
+  and char_length(trim(title)) between 1 and 150
+  and char_length(trim(body)) between 1 and 10000
+);
 create policy "public reservation intake" on reservations for insert to anon, authenticated with check (status = 'received' and departure_date >= current_date);
 create policy "public inquiry intake" on inquiries for insert to anon, authenticated with check (status = 'received' and preferred_date >= current_date);
 
