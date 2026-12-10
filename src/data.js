@@ -5,3 +5,10 @@ export const products=[
 {slug:'hokkaido-snow-4d',name:'홋카이도 설경 4일',category:'해외여행',price:1099000,duration:'3박 4일',summary:'온천·설경·미식이 어우러진 북해도 겨울 일정',itinerary:['삿포로 도착','설경 명소','온천·미식','귀국'],included:'현지 숙박, 일정표에 표시된 차량과 식사',excluded:'항공권, 개인 경비, 여행자 보험',art:'hokkaido'}
 ];
 export const won=value=>`${Number(value).toLocaleString('ko-KR')}원`;
+export const tripImages={
+  'jeju-healing-3d':'/trips/jeju-healing-3d.png',
+  'busan-sea-2d':'/trips/busan-sea-2d.png',
+  'danang-hoian-4d':'/trips/danang-hoian-4d.png',
+  'hokkaido-snow-4d':'/trips/hokkaido-snow-4d.png'
+};
+export const tripImage=trip=>tripImages[trip.slug]||null;
