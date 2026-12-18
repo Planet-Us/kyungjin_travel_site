@@ -24,3 +24,14 @@ footer .business-info strong,footer .business-info a{font-weight:600;color:#4755
 .policy-table th{background:#f6f8fb;color:#183f86}
 .form .policy-confirm{display:flex;align-items:center;gap:8px;font-weight:500}
 .form .policy-confirm input{display:inline-block;width:auto;margin:0}
+.auth-panel{max-width:520px;margin:0 auto}
+.auth-panel form label{display:block;margin:14px 0;font-weight:700}
+.auth-panel form input{display:block;width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:9px;padding:11px}
+.auth-panel form .button{width:100%;margin-top:12px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:22px}
+.auth-tabs button{flex:1;border:1px solid #dfe6ef;border-radius:9px;background:white;padding:11px;font-weight:700}
+.auth-tabs button.active{background:#183f86;color:white}
+.auth-guest{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid #dfe6ef}
+.auth-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.checkout-choice .button,.checkout-choice .guest-button{display:block;width:100%;margin-top:14px}
+.guest-button{border:1px solid #183f86;border-radius:12px;background:white;color:#183f86;padding:13px 18px;font-weight:800}

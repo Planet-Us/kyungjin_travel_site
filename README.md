@@ -52,10 +52,17 @@ Vercel 환경 변수에 다음을 설정하고 다시 배포하세요.
 | --- | --- |
 | `VITE_TOSS_CLIENT_KEY` | 토스페이먼츠 주문서형 클라이언트 키 (`test_`로 먼저 검증) |
 | `TOSS_SECRET_KEY` | 같은 계약/환경의 토스페이먼츠 시크릿 키. 서버 전용 |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase 서비스 역할 키. 서버 전용 |
+| `SUPABASE_SECRET_KEY` | Supabase의 `sb_secret_…` 키. 서버 전용. 기존 `SUPABASE_SERVICE_ROLE_KEY`도 지원 |
+| `SUPABASE_URL` | 서버 함수에서 사용할 Supabase 프로젝트 URL. 기존 `NEXT_PUBLIC_SUPABASE_URL` 또는 `VITE_SUPABASE_URL`도 지원 |
 
-기존 Supabase URL/공개 키 환경 변수도 유지합니다. **시크릿 키와 서비스 역할 키에는 `VITE_` 또는 `NEXT_PUBLIC_` 접두어를 붙이지 마세요.** `.env.local`은 로컬 Vite 프런트엔드 개발에만 적용됩니다. Vercel `/api` 함수를 로컬에서 시험하려면 `vercel dev`와 같은 서버리스 개발 환경이 필요합니다.
+기존 Supabase URL/공개 키 환경 변수도 유지합니다. **시크릿 키와 서비스 역할 키에는 `VITE_` 또는 `NEXT_PUBLIC_` 접두어를 붙이지 마세요.** Vercel에서 환경 변수를 추가하거나 바꾼 뒤에는 재배포해야 새 서버 함수에 반영됩니다. `.env.local`은 로컬 Vite 프런트엔드 개발에만 적용됩니다. Vercel `/api` 함수를 로컬에서 시험하려면 `vercel dev`와 같은 서버리스 개발 환경이 필요합니다.
 
 고객은 상세 페이지에서 출발일·잔여 좌석·인원을 확인한 뒤 전액 결제합니다. 주문 시 좌석을 12분간 확보하고, 토스 승인 결과가 서버에서 검증되면 판매 좌석에 반영합니다. 실패 또는 만료 주문의 좌석은 다시 판매 가능해집니다. 결제 승인 중 네트워크/DB 장애가 생기면 운영자가 토스페이먼츠 결제 내역과 `payment_orders`를 대조해 복구해야 합니다. 실제 영업 전에는 테스트 키로 결제 성공·실패·중복 요청·좌석 부족을 검증하고, 취소/환불 및 개인정보 처리 절차를 마련하세요.
 
 상품을 공개해도 출발 일정은 자동으로 생기지 않습니다. 테스트 데이터가 필요하면 SQL Editor에서 `migrations/20261218_test_departures.sql`을 검토한 뒤 실행하세요. 이 스크립트는 공개된 예시 상품 4개에 14일 뒤 출발, 기존 상품 가격, 10석을 설정합니다. 실제 판매 일정은 `/admin`의 **출발 일정**에서 직접 등록하세요.
+
+## 회원가입과 비회원 예약
+
+`/auth`에서 이메일·비밀번호로 회원가입과 로그인을 할 수 있습니다. 상품 상세에서는 회원 로그인 후 진행하거나 **비회원으로 진행**을 선택할 수 있습니다. 비회원도 이름과 연락처를 입력해 같은 결제 절차를 사용합니다. 회원의 이름과 연락처는 가입 정보로 예약 양식에 미리 채워집니다. 회원가입 기능에는 별도 SQL이 필요하지 않습니다.
+
+Supabase Dashboard의 **Authentication → URL Configuration**에서 Site URL을 실제 홈페이지 주소(`https://kjtourbus.co.kr`)로 설정하고, Redirect URLs에 `https://kjtourbus.co.kr/auth`를 추가하세요. 이메일 확인 기능을 켰다면 가입 확인 메일이 발송되도록 Supabase 이메일 설정도 확인해야 합니다.
