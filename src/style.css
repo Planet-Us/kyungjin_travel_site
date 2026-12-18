@@ -11,3 +11,6 @@
 .hero-inner{text-shadow:0 2px 12px rgba(0,16,38,.45)}
 @media(max-width:650px){.hero{background-position:62% center;background-image:linear-gradient(90deg,rgba(7,35,70,.82),rgba(7,35,70,.54)),url('/hero-coast.png')}}
 .brand img.brand-mark{display:block;width:46px;height:46px;flex:none;border-radius:14px;background:none;box-shadow:0 8px 20px rgba(35,76,152,.22)}
+footer .business-info{border-top:1px solid #dfe6ef;margin-top:32px;padding-top:22px;font-size:13px;line-height:1.8}
+footer .business-info p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0}
+footer .business-info strong,footer .business-info a{font-weight:600;color:#475569}
