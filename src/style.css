@@ -14,3 +14,13 @@
 footer .business-info{border-top:1px solid #dfe6ef;margin-top:32px;padding-top:22px;font-size:13px;line-height:1.8}
 footer .business-info p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0}
 footer .business-info strong,footer .business-info a{font-weight:600;color:#475569}
+.policy-page .policy-section{padding:26px;margin-bottom:18px}
+.policy-page .policy-section h2{margin:0 0 14px;color:#183f86}
+.policy-page .policy-section p{line-height:1.75;margin:10px 0}
+.policy-page .policy-section a,.policy-confirm a{color:#183f86;text-decoration:underline;text-underline-offset:3px}
+.policy-table-wrap{overflow-x:auto}
+.policy-table{border-collapse:collapse;width:100%;min-width:430px;text-align:left}
+.policy-table th,.policy-table td{border-bottom:1px solid #dfe6ef;padding:12px 10px}
+.policy-table th{background:#f6f8fb;color:#183f86}
+.form .policy-confirm{display:flex;align-items:center;gap:8px;font-weight:500}
+.form .policy-confirm input{display:inline-block;width:auto;margin:0}
